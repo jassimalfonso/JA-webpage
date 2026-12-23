@@ -372,7 +372,7 @@
 		root.innerHTML = `
 			<div class="sf">
 				<div class="sf-bar mono"><i></i><i></i><i></i><span>${root.dataset.url || ""}</span></div>
-				<div class="sf-view" data-cursor="scroll"><img src="${src}" alt="${root.dataset.alt || ""}" loading="lazy" decoding="async"></div>
+				<div class="sf-view" data-cursor="scroll"><img src="${src}"${/\.webp$/.test(src) ? ` srcset="${src.replace(/\.webp$/, "-640.webp")} 640w, ${src} 1280w" sizes="(max-width: 1100px) 88vw, 1272px"` : ""} alt="${root.dataset.alt || ""}" loading="lazy" decoding="async"></div>
 			</div>
 			<p class="pl-hint mono">move your pointer up and down the page to scroll it</p>`;
 		const view = $(".sf-view", root), img = $("img", root);
@@ -849,6 +849,9 @@
 		function set(p) { pos = p; b.style.clipPath = `inset(0 0 0 ${p}%)`; line.style.left = p + "%"; range.value = p; }
 		function show(k) {
 			cur = k;
+			a.sizes = b.sizes = "(max-width: 1100px) 88vw, 1270px";
+			a.srcset = `./assets/the-showroom/sketch-${k}-640.webp 640w, ./assets/the-showroom/sketch-${k}.webp 1280w`;
+			b.srcset = `./assets/the-showroom/gui-${k}-640.webp 640w, ./assets/the-showroom/gui-${k}.webp 1280w`;
 			a.src = `./assets/the-showroom/sketch-${k}.webp`; a.alt = `Notebook sketch of the ${k} screen`;
 			b.src = `./assets/the-showroom/gui-${k}.webp`; b.alt = `The finished ${k} screen`;
 			$$("[data-pair]", root).forEach((x) => x.setAttribute("aria-pressed", x.dataset.pair === k));

@@ -54,3 +54,10 @@ a moment after the demo goes quiet. Logic: `js/sound.js` — it must load before
 - **Reduce motion** (system setting) stops loops, slides and wipes, but colour and opacity changes still fade quickly so buttons and the ink/paper switch still give feedback.
 - **Background sound** stays on by default, except for visitors with data-saver switched on; for them it starts off and `/sound` turns it on.
 - **Offline cache** keeps the pages, styles, scripts and fonts only; audio and video always come from the network.
+
+## Speed (Dec 2026)
+
+- **Smaller image copies**: featured cards, Work-list thumbnails, the Showroom sketch page and slider, and the Hometown capture each have a smaller copy (`*-800.webp`, `*-640.webp`, `*-480.webp`). The browser picks the size it needs (`srcset`); phones get the small one. If you replace an image, make its small copy too.
+- **Scripts are deferred**: they download while the page draws and run in the same order before the page is ready.
+- **The first featured card** loads first (`fetchpriority="high"`).
+- **Caching** (`_headers`, read by Netlify): fonts are kept for a year, images/video/audio for a week; pages, CSS and JS always check for a newer version.

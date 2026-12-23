@@ -24,10 +24,14 @@
 		// ---- home: featured cards, built from the rows ----
 		const row = document.querySelector(".feat-row");
 		if (row) {
+			// smaller copies for small cards (made with the images): the browser picks the size it needs
+			const VAR = {"./assets/ikonplan/plan.webp": ["./assets/ikonplan/plan-800.webp", 1600], "./assets/png/ja-hometown-project.webp": ["./assets/png/ja-hometown-project-800.webp", 1280], "./assets/the-panel/plan-3d.webp": ["./assets/the-panel/plan-3d-800.webp", 1280], "./assets/the-showroom/rooms-dark.webp": ["./assets/the-showroom/rooms-dark-800.webp", 1280]};
+			const img = (src, first) => { const v = VAR[src];
+				return `<img src="${src}"${v ? ` srcset="${v[0]} 800w, ${src} ${v[1]}w" sizes="(max-width: 560px) 86vw, (max-width: 1100px) 45vw, 25vw"` : ""} alt="" width="640" height="400"${first ? ' fetchpriority="high"' : ""} decoding="async">`; };
 			row.innerHTML = feat.map((s) => {
 				const li = rows.find((r) => r.s === s).li, q = (c) => li.querySelector(c);
 				const line = q(".row-desc").cloneNode(true); line.querySelector(".flag")?.remove();
-				return `<a class="feat-card" href="./${s}.html"><span class="feat-img"><img src="${li.dataset.img || q(".row-thumb")?.getAttribute("src") || ""}" alt="" width="640" height="400">${PREVIEWS.includes(s) ? `<video muted loop playsinline preload="none" src="./assets/previews/${s}.mp4" aria-hidden="true"></video>` : ""}</span>
+				return `<a class="feat-card" href="./${s}.html"><span class="feat-img">${img(li.dataset.img || q(".row-thumb")?.getAttribute("src") || "", feat.indexOf(s) === 0)}${PREVIEWS.includes(s) ? `<video muted loop playsinline preload="none" src="./assets/previews/${s}.mp4" aria-hidden="true"></video>` : ""}</span>
 					<span class="feat-meta mono"><span>${no(pos(s))}</span><span>${q(".row-tags").textContent}</span></span>
 					<span class="feat-name">${q(".row-title").textContent}</span><span class="feat-line">${line.textContent.trim()}</span><span class="feat-go mono">open the case →</span></a>`;
 			}).join("");
