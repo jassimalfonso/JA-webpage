@@ -1455,3 +1455,20 @@ body.nav-solid .nav-brand:hover svg { transform: scale(1.25); }
 .lost-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
 .lost-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 2px solid var(--w); }
 .lost-links a:hover, .lost-links a:focus-visible { background: var(--w); color: var(--k); }
+
+/* ---- layout pass (Dec 2026) ---- */
+/* sections: stacked top + bottom padding left near-empty screens between Approach, Work and the rest */
+.section { padding-block: clamp(3rem, 6vw, 5rem); }
+/* case pages on phones: the title starts under the nav, not two-thirds down an empty screen */
+@media (max-width: 560px) { .hero--case { min-height: 0; padding-top: 6.5rem; } }
+/* Work list: the title column is wider and featured titles a step smaller, so every row is one line */
+@media (min-width: 801px) {
+	.row a { grid-template-columns: 3rem minmax(0, 1.6fr) minmax(0, 1fr) 9rem 2rem; }
+	/* sizes follow the title column's width, so the longest title always fits; featured stay the larger step */
+	.row--feature .row-title { font-size: clamp(1.75rem, calc(7.1vw - 28px), 4.25rem); }
+	.row-title { white-space: nowrap; font-size: clamp(1.4rem, calc(5.4vw - 21px), 3.25rem); }
+}
+/* live demos: the frame says what is coming while the panel loads (the loaded panel covers it) */
+.qp-device { background: #e8e4dc; }
+.qp-device::before { content: "loading the live panel…"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 0.8rem; color: #0d0d0c; }
+.qp-device iframe { background: transparent; }
