@@ -46,3 +46,11 @@ default and starts on the visitor's first tap or key press (browsers block sound
 turns it off, and that choice is remembered. It carries on from the same spot on the next page.
 It fades out whenever a demo makes sound (any unmuted audio/video, or a demo's Web Audio) and fades back in
 a moment after the demo goes quiet. Logic: `js/sound.js` — it must load before `js/demos.js`.
+
+## Fonts, motion and data (audit fixes, Dec 2026)
+
+- **Fonts are self-hosted** in `assets/fonts/` (Inter 400/900, JetBrains Mono 400/700, latin, WOFF2, with their licences). No request to Google before the page shows; the two faces used up top are preloaded.
+- **The ticker only moves while you scroll** and glides to a stop. Nothing on the page moves on its own forever.
+- **Reduce motion** (system setting) stops loops, slides and wipes, but colour and opacity changes still fade quickly so buttons and the ink/paper switch still give feedback.
+- **Background sound** stays on by default, except for visitors with data-saver switched on; for them it starts off and `/sound` turns it on.
+- **Offline cache** keeps the pages, styles, scripts and fonts only; audio and video always come from the network.

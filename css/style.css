@@ -1,3 +1,9 @@
+/* fonts, self-hosted (no third-party request before first paint) */
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: swap; src: url(../assets/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 900; font-style: normal; font-display: swap; src: url(../assets/fonts/inter-latin-900-normal.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url(../assets/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-style: normal; font-display: swap; src: url(../assets/fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2'); }
+
 /* =========================================================
    JA — minimal / punk
    ink. paper. nothing else.
@@ -398,6 +404,7 @@ body.is-leaving .wipe svg { transform: scale(1); }
 
 /* cursor */
 body.has-cur, body.has-cur a, body.has-cur button, body.has-cur input, body.has-cur label { cursor: none; }
+body.has-cur input:is([type=text], [type=number], [type=search], [type=email], [type=password], [type=tel], [type=url], :not([type])), body.has-cur textarea, body.has-cur select { cursor: auto; }
 .cur {
 	position: fixed; top: 0; left: 0; z-index: 150;
 	pointer-events: none;
@@ -1098,9 +1105,13 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; background: v
 }
 
 @media (prefers-reduced-motion: reduce) {
+	/* no movement: loops, slides, wipes and scroll-jumps stop… */
 	.wipe { display: none; }
-	*, *::before, *::after { animation: none !important; transition: none !important; }
 	html { scroll-behavior: auto; }
+	*, *::before, *::after { animation: none !important; }
+	.reveal, .reveal.is-in { transform: none; }
+	/* …but state changes still read: colour and opacity fade quickly instead of snapping */
+	*, *::before, *::after { transition-property: color, background-color, border-color, opacity, box-shadow, outline-color !important; transition-duration: 0.15s !important; transition-delay: 0s !important; }
 }
 
 /* =========================================================
@@ -1434,3 +1445,13 @@ body.nav-solid .nav-brand:hover svg { transform: scale(1.25); }
 @media (prefers-reduced-motion: reduce) { .snd-bars i { animation: none; transform: scaleY(0.6); } }
 .snd-i { display: none; }
 @media (max-width: 400px) { .snd-t { display: none; } .snd-i { display: inline; } .snd { gap: 0.25rem; } .snd[aria-pressed="false"] { text-decoration: none; opacity: 0.55; } }
+
+/* ticker: moves only while you scroll (js/site.js), never on its own — WCAG 2.2.2 */
+.ticker-track { animation: none; }
+/* nav: with large text the links wrap instead of running off the screen — WCAG 1.4.4 */
+.nav { gap: 0.75rem; align-items: flex-start; }
+.nav-links { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-end; row-gap: 0.35rem; }
+/* 404: a real button back, plus the way to the rest of the site */
+.lost-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+.lost-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 2px solid var(--w); }
+.lost-links a:hover, .lost-links a:focus-visible { background: var(--w); color: var(--k); }

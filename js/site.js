@@ -129,26 +129,27 @@
 	/* ---------- row titles scramble on hover ---------- */
 	if (canHover) $$(".row").forEach((row) => row.addEventListener("pointerenter", () => scramble($(".row-title", row), 380)));
 
-	/* ---------- ticker driven by scroll speed ---------- */
+	/* ---------- ticker: moves only while you scroll, then glides to a stop (no endless motion, WCAG 2.2.2) ---------- */
 	const track = $(".ticker-track");
 	if (track && !reduce) {
 		track.parentElement.classList.add("ticker--js");
-		let x = 0, dir = 1, boost = 0, lastY = scrollY;
+		let x = 0, dir = 1, boost = 0, lastY = scrollY, running = false;
+		function loop() {
+			const half = track.scrollWidth / 2;
+			x -= boost * dir;
+			boost *= 0.92;
+			if (x <= -half) x += half;
+			if (x > 0) x -= half;
+			track.style.transform = `translate3d(${x}px,0,0)`;
+			if (boost > 0.05) requestAnimationFrame(loop); else running = false;   // idle: no frames at all
+		}
 		window.addEventListener("scroll", () => {
 			const dy = scrollY - lastY;
 			lastY = scrollY;
 			if (dy) dir = dy > 0 ? 1 : -1;
 			boost = Math.min(30, boost + Math.abs(dy) * 0.25);
+			if (!running) { running = true; requestAnimationFrame(loop); }
 		}, { passive: true });
-		(function loop() {
-			const half = track.scrollWidth / 2;
-			x -= (0.6 + boost) * dir;
-			boost *= 0.92;
-			if (x <= -half) x += half;
-			if (x > 0) x -= half;
-			track.style.transform = `translate3d(${x}px,0,0)`;
-			requestAnimationFrame(loop);
-		})();
 	}
 
 	/* ---------- scroll progress (case pages) ---------- */

@@ -47,7 +47,8 @@
 	/* ---- the player ---- */
 	let ctx, gain, buf, src, t0 = 0, on = false, loading;
 	const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
-	const pref = () => { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } };
+	const saveData = !!(navigator.connection && navigator.connection.saveData);   // data-saver on: start off, still one tap away
+	const pref = () => { try { const v = localStorage.getItem(KEY); return v === "on" || (v !== "off" && !saveData); } catch (e) { return !saveData; } };
 	const pos = () => (src && buf ? (ctx.currentTime - t0) % LEN : +(sessionStorage.getItem(POS) || 0));
 	const ramp = (v, s) => { const t = ctx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(v, t + s); };
 	const load = () => loading || (loading = fetch(SRC).then((r) => r.arrayBuffer()).then((a) => new Promise((ok, no) => ctx.decodeAudioData(a, ok, no))).then((b) => (buf = b)));
@@ -75,7 +76,7 @@
 		else { wanted = false; ramp(0, 0.35); paint(); setTimeout(() => { if (!wanted && ctx.state === "running" && src) ctx.suspend(); }, 450); }
 	}
 	function turn(v) {
-		on = v; store(KEY, v ? null : "off");
+		on = v; store(KEY, v ? (saveData ? "on" : null) : "off");
 		if (v) { ensure(); ctx.resume(); load().then(() => { startLoop(); check(); }).catch(() => { on = false; paint(); }); }
 		check(); paint();
 	}

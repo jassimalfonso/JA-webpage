@@ -372,7 +372,7 @@
 		root.innerHTML = `
 			<div class="sf">
 				<div class="sf-bar mono"><i></i><i></i><i></i><span>${root.dataset.url || ""}</span></div>
-				<div class="sf-view" data-cursor="scroll"><img src="${src}" alt="${root.dataset.alt || ""}"></div>
+				<div class="sf-view" data-cursor="scroll"><img src="${src}" alt="${root.dataset.alt || ""}" loading="lazy" decoding="async"></div>
 			</div>
 			<p class="pl-hint mono">move your pointer up and down the page to scroll it</p>`;
 		const view = $(".sf-view", root), img = $("img", root);
@@ -839,8 +839,8 @@
 				${Object.keys(PAIRS).map((k) => `<button type="button" data-pair="${k}" aria-pressed="${k === cur}">${k}</button>`).join("")}
 			</div>
 			<div class="sk-stage">
-				<img class="sk-a" alt="" width="1280" height="800" draggable="false">
-				<img class="sk-b" alt="" width="1280" height="800" draggable="false">
+				<img class="sk-a" alt="" width="1280" height="800" draggable="false" loading="lazy" decoding="async">
+				<img class="sk-b" alt="" width="1280" height="800" draggable="false" loading="lazy" decoding="async">
 				<span class="sk-line" aria-hidden="true"><i>⟷</i></span>
 				<span class="sk-tag sk-tag--a mono">sketch</span><span class="sk-tag sk-tag--b mono">gui</span>
 				<input class="sk-range" type="range" min="0" max="100" value="50" aria-label="Slide between the sketch and the finished screen">
