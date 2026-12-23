@@ -52,7 +52,7 @@ a moment after the demo goes quiet. Logic: `js/sound.js` — it must load before
 - **Fonts are self-hosted** in `assets/fonts/` (Inter 400/900, JetBrains Mono 400/700, latin, WOFF2, with their licences). No request to Google before the page shows; the two faces used up top are preloaded.
 - **The ticker only moves while you scroll** and glides to a stop. Nothing on the page moves on its own forever.
 - **Reduce motion** (system setting) stops loops, slides and wipes, but colour and opacity changes still fade quickly so buttons and the ink/paper switch still give feedback.
-- **Background sound** stays on by default, except for visitors with data-saver switched on; for them it starts off and `/sound` turns it on.
+- **Background sound** is on by default for everyone and starts on the first tap or key press (browsers block sound before that). `/sound` turns it off, and that choice is remembered.
 - **Offline cache** keeps the pages, styles, scripts and fonts only; audio and video always come from the network.
 
 ## Speed (Dec 2026)
