@@ -1472,3 +1472,5 @@ body.nav-solid .nav-brand:hover svg { transform: scale(1.25); }
 .qp-device { background: #e8e4dc; }
 .qp-device::before { content: "loading the live panel…"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 0.8rem; color: #0d0d0c; }
 .qp-device iframe { background: transparent; }
+/* Work list: the "featured" tag always sits on its own line under the description, never orphaned mid-wrap */
+@media (min-width: 801px) { .row-desc .flag { display: table; margin: 0.4rem 0 0; } }

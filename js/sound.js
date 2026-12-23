@@ -103,7 +103,7 @@
 
 	/* remembered "on": browsers need a tap or key first, so start on the first one */
 	if (pref()) {
-		on = true;
+		on = true; paint();   // the button is already on the page when scripts are deferred, so show it as on now
 		const go = (e) => {
 			if (e.target.closest && e.target.closest("[data-sound]")) return; // the button handles itself
 			["pointerdown", "keydown"].forEach((t) => removeEventListener(t, go, true));
